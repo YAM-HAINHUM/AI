@@ -1,0 +1,99 @@
+.App {
+  font-family: 'Arial', sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  background-color: #f9f5f0;
+  color: #4a4a4a;
+}
+
+.App-header {
+  background: linear-gradient(135deg, #8b4513, #daa520);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.App-header h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.App-header p {
+  font-size: 1.2rem;
+  margin: 10px 0 0 0;
+}
+
+.menu-section, .about-section, .contact-section {
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.menu-section h2, .about-section h2, .contact-section h2 {
+  font-size: 2.5rem;
+  color: #8b4513;
+  margin-bottom: 30px;
+}
+
+.tea-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.tea-item {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.tea-item:hover {
+  transform: translateY(-5px);
+}
+
+.tea-item h3 {
+  color: #daa520;
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+}
+
+.tea-item p {
+  color: #666;
+  margin: 0 0 15px 0;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #8b4513;
+}
+
+.about-section p, .contact-section p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-section p {
+  white-space: pre-line;
+}
+
+@media (max-width: 768px) {
+  .App-header h1 {
+    font-size: 2rem;
+  }
+
+  .menu-section h2, .about-section h2, .contact-section h2 {
+    font-size: 2rem;
+  }
+
+  .tea-menu {
+    grid-template-columns: 1fr;
+  }
+}
