@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Haven | Online Book Store</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(120deg, #fdfbfb, #ebedee);
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+header {
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  border-bottom-left-radius: 60px;
+  border-bottom-right-radius: 60px;
+  animation: fadeInDown 1.5s ease;
+}
+
+header h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2em;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  background: white;
+  padding: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: #0077cc;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background-color: #0077cc;
+  color: white;
+  transform: scale(1.1);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.hero img {
+  width: 400px;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.hero img:hover {
+  transform: scale(1.05);
+}
+
+.hero-text {
+  flex: 1;
+  margin-right: 20px;
+}
+
+.hero-text h2 {
+  color: #0077cc;
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.hero-text p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background-color: #0077cc;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #005fa3;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+section.books {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.books h2 {
+  text-align: center;
+  color: #0077cc;
+  margin-bottom: 30px;
+  font-size: 2em;
+  border-bottom: 3px solid #0077cc;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.book-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.book-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.book-info {
+  padding: 15px;
+}
+
+.book-info h3 {
+  margin: 5px 0;
+  color: #333;
+}
+
+.book-info p {
+  color: #555;
+  font-size: 0.9em;
+}
+
+.price {
+  font-weight: bold;
+  color: #0077cc;
+}
+
+.promo {
+  max-width: 1000px;
+  margin: 60px auto;
+  background: linear-gradient(to right, #f093fb, #f5576c);
+  color: white;
+  text-align: center;
+  padding: 40px;
+  border-radius: 20px;
+  animation: pulse 2s infinite;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.promo h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+footer {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 25px 0;
+  letter-spacing: 1px;
+  font-size: 0.9em;
+  margin-top: 50px;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero img {
+    width: 90%;
+    margin-top: 20px;
+  }
+  .book-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 500px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+  <header>
+    <h1>📚 Book Haven</h1>
+    <p>Your One-Stop Online Book Store</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#books">Books</a>
+    <a href="#offers">Offers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h2>Discover Your Next Favorite Book</h2>
+      <p>From fiction to fantasy, from science to self-help — Book Haven has every story waiting for you. Explore our wide collection and get lost in words!</p>
+      <button class="btn">Shop Now</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="Bookshelf">
+  </section>
+
+  <section class="books" id="books">
+    <h2>Popular Books</h2>
+    <div class="book-grid">
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93" alt="Book 1">
+        <div class="book-info">
+          <h3>The Lost Kingdom</h3>
+          <p>By J.K. Marvel</p>
+          <p class="price">$12.99</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1544937950-fa07a98d237f" alt="Book 2">
+        <div class="book-info">
+          <h3>AI & Future</h3>
+          <p>By Alan Smith</p>
+          <p class="price">$9.99</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765" alt="Book 3">
+        <div class="book-info">
+          <h3>Mind Over Matter</h3>
+          <p>By Emily Clark</p>
+          <p class="price">$11.49</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570" alt="Book 4">
+        <div class="book-info">
+          <h3>The Space Journey</h3>
+          <p>By N. Carter</p>
+          <p class="price">$14.00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="promo" id="offers">
+    <h2>🎉 50% OFF on Bestsellers this Weekend!</h2>
+    <p>Don’t miss your chance to grab amazing books at half the price!</p>
+  </div>
+
+  <footer id="contact">
+    <p>📞 Contact: support@bookhaven.com | © 2025 Book Haven</p>
+  </footer>
+</body>
+</html>
